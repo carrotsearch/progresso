@@ -36,7 +36,7 @@ public abstract class Task<T extends Tracker> implements Tasks {
   /** Helps in debugging where a given task was instantiated. */
   private final String allocationStack =
       Arrays.asList(Thread.currentThread().getStackTrace()).stream()
-          .map((e) -> e.toString())
+          .map(e -> e.toString())
           .collect(Collectors.joining("\n"));
 
   public Task() {
@@ -90,7 +90,7 @@ public abstract class Task<T extends Tracker> implements Tasks {
     for (Task<?> child : tasks) {
       child.setParent(this);
       children.add(child);
-      taskListeners.forEach((c) -> c.attachedChild(this, child));
+      taskListeners.forEach(c -> c.attachedChild(this, child));
     }
   }
 
@@ -115,7 +115,7 @@ public abstract class Task<T extends Tracker> implements Tasks {
       }
     }
 
-    taskListeners.forEach((c) -> c.attachedParent(this, newParent));
+    taskListeners.forEach(c -> c.attachedParent(this, newParent));
   }
 
   protected T start(T tracker) {
@@ -137,7 +137,7 @@ public abstract class Task<T extends Tracker> implements Tasks {
   void setStatus(Status newStatus) {
     this.status = newStatus;
     this.lastStatusChange = Instant.now();
-    taskListeners.forEach((c) -> c.statusChanged(this, newStatus));
+    taskListeners.forEach(c -> c.statusChanged(this, newStatus));
   }
 
   void addListener(TaskListener listener) {

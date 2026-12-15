@@ -152,17 +152,16 @@ public final class JLineDemo {
     Thread thread =
         Thread.ofPlatform()
             .daemon()
-            .start(
-                () -> {
-                  try (tracker) {
-                    for (int i = 1; i <= steps; i++) {
-                      Thread.sleep(stepMillis * (1 + (i % 7)));
-                      step.accept(i);
-                    }
-                  } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                  }
-                });
+            .start(() -> {
+              try (tracker) {
+                for (int i = 1; i <= steps; i++) {
+                  Thread.sleep(stepMillis * (1 + (i % 7)));
+                  step.accept(i);
+                }
+              } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+              }
+            });
     return thread;
   }
 }

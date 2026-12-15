@@ -107,11 +107,10 @@ public final class JLineConsoleView implements ProgressView, LinePrinter, Closea
    */
   public static ProgressBarStyle progressBarStyle(Terminal terminal) {
     return ConsoleAware.explicitProgressBarStyle()
-        .orElseGet(
-            () ->
-                JLineTerminals.isInteractive(terminal)
-                    ? ConsoleAware.supportedProgressBarStyles(StandardCharsets.UTF_8).get(0)
-                    : ProgressBarStyle.ASCII);
+        .orElseGet(() ->
+            JLineTerminals.isInteractive(terminal)
+                ? ConsoleAware.supportedProgressBarStyles(StandardCharsets.UTF_8).get(0)
+                : ProgressBarStyle.ASCII);
   }
 
   public JLineConsoleView(

@@ -28,10 +28,9 @@ public class ConsoleWidthFromSystemPropertyTest extends RandomizedTest {
   @Test
   public void registeredWithTopPriority() {
     Assertions.assertThat(ServiceLoader.load(ConsoleWidthSupplier.class))
-        .anyMatch(
-            s ->
-                s instanceof ConsoleWidthFromSystemProperty
-                    && s.priority() == ConsoleWidthSupplier.PRIORITY_EXPLICIT);
+        .anyMatch(s ->
+            s instanceof ConsoleWidthFromSystemProperty
+                && s.priority() == ConsoleWidthSupplier.PRIORITY_EXPLICIT);
   }
 
   @Test

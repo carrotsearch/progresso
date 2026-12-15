@@ -7,7 +7,7 @@ randomizedtesting = "2.9.2"
 # @keep This is the minimum required Java version.
 minJava = "25"
 # @keep This is the google-java-format version used by tidy/ check.
-googleJavaFormat = "1.36.1"
+googleJavaFormat = "2.0.0"
 
 [libraries]
 assertj = { module = "org.assertj:assertj-core", version = { strictly = "3.27.7" } }

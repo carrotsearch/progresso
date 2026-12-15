@@ -178,17 +178,14 @@ public final class TaskStats {
     HashSet<Task<?>> all = new HashSet<>(Arrays.asList(taskList));
     List<TaskData> tasks =
         Arrays.stream(taskList)
-            .filter(
-                (t) -> {
-                  for (Task<?> parent = t.getParent();
-                      parent != null;
-                      parent = parent.getParent()) {
-                    if (all.contains(parent)) {
-                      return false;
-                    }
-                  }
-                  return true;
-                })
+            .filter(t -> {
+              for (Task<?> parent = t.getParent(); parent != null; parent = parent.getParent()) {
+                if (all.contains(parent)) {
+                  return false;
+                }
+              }
+              return true;
+            })
             .collect(Collectors.toCollection(LinkedHashSet::new))
             .stream()
             .map(TaskData::new)
@@ -220,10 +217,9 @@ public final class TaskStats {
     td.getTask().subtasks().stream()
         .map(TaskData::new)
         .sorted(taskOrdering)
-        .forEachOrdered(
-            (subtask) -> {
-              breakdownTask(tabular, indent + 1, subtask, taskOrdering, total, t0);
-            });
+        .forEachOrdered(subtask -> {
+          breakdownTask(tabular, indent + 1, subtask, taskOrdering, total, t0);
+        });
   }
 
   private static String repeat(int indent, String s) {
