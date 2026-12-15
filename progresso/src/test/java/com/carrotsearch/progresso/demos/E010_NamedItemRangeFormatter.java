@@ -16,7 +16,7 @@ public class E010_NamedItemRangeFormatter extends AbstractExampleTest {
     long max = 10 * (1024 * 1024);
     long duration = 3 * 1000;
     long steps = 40;
-    try (RangeTracker t = Tasks.newRangeTask("Counting lemmings", (v) -> null).start(0, max + 1)) {
+    try (RangeTracker t = Tasks.newRangeTask("Counting lemmings", v -> null).start(0, max + 1)) {
       for (int i = 0; i < steps; i++) {
         sleep(duration / steps);
         t.incrementBy(max / steps);

@@ -53,7 +53,7 @@ public final class Progress implements AutoCloseable, Tasks {
       this.views.addAll(views);
 
       Set<Task<?>> tasks = Collections.unmodifiableSet(taskSet);
-      views.forEach((view) -> view.update(tasks));
+      views.forEach(view -> view.update(tasks));
     }
   }
 
@@ -74,7 +74,7 @@ public final class Progress implements AutoCloseable, Tasks {
   private void notifyViews() {
     Set<Task<?>> tasks = Collections.unmodifiableSet(taskSet);
     synchronized (viewSync) {
-      views.forEach((view) -> view.update(tasks));
+      views.forEach(view -> view.update(tasks));
     }
   }
 

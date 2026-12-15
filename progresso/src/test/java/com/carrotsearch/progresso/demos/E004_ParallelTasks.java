@@ -19,16 +19,15 @@ public class E004_ParallelTasks extends AbstractExampleTest {
       for (int i = 0; i < 5; i++) {
         String taskName = "Reading file: " + i;
         int max = (i + 1) * 1024 * 1024;
-        tasks.add(
-            () -> {
-              try (RangeTracker tracker = p.newByteRangeSubtask(taskName).start(0, max)) {
-                for (int j = 0; j < max; j += randomIntBetween(0, 10 * 1024)) {
-                  tracker.at(j);
-                  sleep(randomIntBetween(1, 5));
-                }
-              }
-              return null;
-            });
+        tasks.add(() -> {
+          try (RangeTracker tracker = p.newByteRangeSubtask(taskName).start(0, max)) {
+            for (int j = 0; j < max; j += randomIntBetween(0, 10 * 1024)) {
+              tracker.at(j);
+              sleep(randomIntBetween(1, 5));
+            }
+          }
+          return null;
+        });
       }
 
       ExecutorService service = Executors.newFixedThreadPool(tasks.size());

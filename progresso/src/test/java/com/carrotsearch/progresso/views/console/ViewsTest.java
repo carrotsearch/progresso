@@ -38,17 +38,17 @@ public class ViewsTest extends RandomizedTest {
 
   @Test
   public void plainConsoleView() {
-    runTest((t) -> new PlainConsoleView(ConsoleAware.writer(), t));
+    runTest(t -> new PlainConsoleView(ConsoleAware.writer(), t));
   }
 
   @Test
   public void quietConsoleView() {
-    runTest((t) -> new QuietConsoleView(ConsoleAware.writer(), t));
+    runTest(t -> new QuietConsoleView(ConsoleAware.writer(), t));
   }
 
   @Test
   public void updateableConsoleView() {
-    runTest((t) -> new UpdateableConsoleView(ConsoleAware.writer(), t));
+    runTest(t -> new UpdateableConsoleView(ConsoleAware.writer(), t));
   }
 
   void runTest(Function<Collection<Task<?>>, ProgressView> viewSupplier) {

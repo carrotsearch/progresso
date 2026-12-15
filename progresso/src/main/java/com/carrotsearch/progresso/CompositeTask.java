@@ -8,7 +8,7 @@ public class CompositeTask extends Task<CompositeTask.WeightedTracker> {
 
     public WeightedTracker() {
       super(CompositeTask.this);
-      this.totalWeight = weights.values().stream().mapToDouble((v) -> v).sum();
+      this.totalWeight = weights.values().stream().mapToDouble(v -> v).sum();
     }
 
     @Override
@@ -24,17 +24,16 @@ public class CompositeTask extends Task<CompositeTask.WeightedTracker> {
 
       double current =
           weights.entrySet().stream()
-              .mapToDouble(
-                  (e) -> {
-                    Task<?> task = e.getKey();
-                    double weight = e.getValue();
+              .mapToDouble(e -> {
+                Task<?> task = e.getKey();
+                double weight = e.getValue();
 
-                    if (task.hasTracker() && task.getTracker() instanceof CompletedRatio) {
-                      return ((CompletedRatio) task.getTracker()).completedRatio() * weight;
-                    } else {
-                      return (task.isDone() ? 1d : 0d) * weight;
-                    }
-                  })
+                if (task.hasTracker() && task.getTracker() instanceof CompletedRatio) {
+                  return ((CompletedRatio) task.getTracker()).completedRatio() * weight;
+                } else {
+                  return (task.isDone() ? 1d : 0d) * weight;
+                }
+              })
               .sum();
 
       return current / totalWeight;

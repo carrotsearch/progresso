@@ -85,7 +85,7 @@ public class TrackerRateCalculator {
     if (tracker instanceof LongTracker || tracker instanceof CompletedRatio) {
       TimeWindowSampler<TrackerState> sampler =
           samplers.computeIfAbsent(
-              tracker, (key) -> new TimeWindowSampler<>(etaWindowMillis(key.task())));
+              tracker, key -> new TimeWindowSampler<>(etaWindowMillis(key.task())));
       TimeWindowSampler<TrackerState>.WindowStats windowStats =
           sampler.tick(TimeUnit.NANOSECONDS.toMillis(System.nanoTime()), new TrackerState(tracker));
 

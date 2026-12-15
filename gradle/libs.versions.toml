@@ -6,10 +6,8 @@ jline = "4.7.1"
 randomizedtesting = "2.9.2"
 # @keep This is the minimum required Java version.
 minJava = "25"
-# @keep This is GJF version for spotless/ tidy.
-googleJavaFormat = "1.36.1"
-# @keep spotless formatting of groovy/gradle files
-greclipse = "4.26"
+# @keep This is the google-java-format version used by tidy/ check.
+googleJavaFormat = "2.0.0"
 
 [libraries]
 assertj = { module = "org.assertj:assertj-core", version = { strictly = "3.27.7" } }
@@ -20,4 +18,4 @@ log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "lo
 randomizedtesting-runner = { module = "com.carrotsearch.randomizedtesting:randomizedtesting-runner", version.ref = "randomizedtesting" }
 
 [plugins]
-buildinfra = "com.carrotsearch.gradle.buildinfra:0.0.27"
+buildinfra = "com.carrotsearch.gradle.buildinfra:0.0.29"

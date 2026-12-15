@@ -44,13 +44,12 @@ public abstract class AbstractConsoleView implements ProgressView {
   public final void update(Set<Task<?>> tasks) {
     statusUpdater.update(
         tasks,
-        (t) -> {
+        t -> {
           startedTasks.addLast(t);
-          formatters.forEach(
-              fmt -> {
-                trackerRateCalculator.update(t.getTracker());
-                fmt.taskStarted(t);
-              });
+          formatters.forEach(fmt -> {
+            trackerRateCalculator.update(t.getTracker());
+            fmt.taskStarted(t);
+          });
         },
         doneTasks::addLast);
 
@@ -110,7 +109,7 @@ public abstract class AbstractConsoleView implements ProgressView {
     if (!topTasks.isEmpty()) {
       String top = Long.toString(topTasks.size());
       long current =
-          topTasks.stream().filter((t) -> (t == task || task.isChildOf(t) || t.isDone())).count();
+          topTasks.stream().filter(t -> (t == task || task.isChildOf(t) || t.isDone())).count();
       int width = 2 * lf.getColumnCounter().columns(top) + 1 + 1;
       lf.cell(width, width, Alignment.RIGHT, current + "/" + top + " ");
     }
