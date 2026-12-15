@@ -1,8 +1,0 @@
-dependencies {
-  api project(':progresso')
-}
-
-tasks.withType(Test).configureEach {
-  // The tests exercise the native calls (restricted methods); tests run on the class path.
-  jvmArgs '--enable-native-access=ALL-UNNAMED'
-}
