@@ -8,7 +8,7 @@ on: # zizmor: ignore[dangerous-triggers]
     # Allow manual dispatch.
 
   push:
-    branches: [ "master" ]
+    branches: [ "main" ]
 
   # Any pull request, whatever its base, so that stacked pull requests are checked too.
   pull_request:
@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 # A newer push to the same branch or pull request supersedes a run still in progress. The event
-# name keeps workflow_run builds (whose github.ref is master) apart from builds of master itself.
+# name keeps workflow_run builds (whose github.ref is main) apart from builds of main itself.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.workflow_run.head_branch || github.ref }}
   cancel-in-progress: true
